@@ -138,7 +138,7 @@ export default async function HomePage({ params }: HomePageProps) {
           <div className={styles.footerBrand}>
             <Link className={styles.footerLogo} href={`/${locale}`} aria-label="2AD Renov home">
               <Image
-                src="/brand/logo-light.png"
+                src="/brand/logo-primary.png"
                 alt="2AD Renov"
                 width={2000}
                 height={2000}
