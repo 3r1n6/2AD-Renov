@@ -136,7 +136,14 @@ export default async function HomePage({ params }: HomePageProps) {
       <footer className={styles.footer}>
         <div className={styles.footerTop} data-reveal="up">
           <div className={styles.footerBrand}>
-            <span aria-hidden="true">2AD</span>
+            <Link className={styles.footerLogo} href={`/${locale}`} aria-label="2AD Renov home">
+              <Image
+                src="/brand/logo-light.png"
+                alt="2AD Renov"
+                width={2000}
+                height={2000}
+              />
+            </Link>
             <p>{content.footer.tagline}</p>
           </div>
 

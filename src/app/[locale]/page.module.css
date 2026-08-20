@@ -331,7 +331,8 @@
   max-width: var(--content-width);
   padding: clamp(4rem, 8vw, 7rem) var(--page-gutter) 1.5rem;
   margin: 0 auto;
-  background: var(--color-accent);
+  border-top: 0.35rem solid var(--color-accent);
+  background: var(--color-ink);
   color: var(--color-white);
 }
 
@@ -342,13 +343,22 @@
   gap: clamp(2.5rem, 5vw, 5rem);
 }
 
-.footerBrand > span {
+.footerLogo {
+  position: relative;
   display: block;
+  width: 20rem;
+  height: 15.5rem;
   margin-bottom: 1.5rem;
-  font-family: var(--font-display), serif;
-  font-size: clamp(5rem, 10vw, 9rem);
-  letter-spacing: -0.09em;
-  line-height: 0.7;
+  overflow: hidden;
+}
+
+.footerLogo img {
+  position: absolute;
+  top: -10.5rem;
+  left: -6.4rem;
+  width: 34rem;
+  height: 34rem;
+  max-width: none;
 }
 
 .footerBrand p {
@@ -509,6 +519,18 @@
 
   .footerBrand {
     grid-column: 1 / -1;
+  }
+
+  .footerLogo {
+    width: 17rem;
+    height: 13rem;
+  }
+
+  .footerLogo img {
+    top: -8.75rem;
+    left: -5.3rem;
+    width: 28.5rem;
+    height: 28.5rem;
   }
 
   .processList li {
