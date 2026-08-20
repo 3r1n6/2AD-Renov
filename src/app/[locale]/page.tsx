@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/content/dictionaries";
 import { isLocale, siteConfig } from "@/config/site";
 import { ContactForm } from "@/features/contact/ContactForm";
+import { MobileMenu } from "@/features/navigation/MobileMenu";
 import styles from "./page.module.css";
 
 type HomePageProps = {
@@ -38,9 +39,21 @@ export default async function HomePage({ params }: HomePageProps) {
           <a href="#metodo">{content.navigation.process}</a>
           <a href="#contatti">{content.navigation.contact}</a>
         </nav>
-        <Link className={styles.language} href={`/${otherLocale}`} lang={otherLocale}>
-          {content.languageLabel}
-        </Link>
+        <div className={styles.headerActions}>
+          <Link className={styles.language} href={`/${otherLocale}`} lang={otherLocale}>
+            {content.languageLabel}
+          </Link>
+          <MobileMenu
+            closeLabel={content.navigation.close}
+            items={[
+              { href: "#servizi", label: content.navigation.services },
+              { href: "#progetti", label: content.navigation.projects },
+              { href: "#metodo", label: content.navigation.process },
+              { href: "#contatti", label: content.navigation.contact },
+            ]}
+            menuLabel={content.navigation.menu}
+          />
+        </div>
       </header>
 
       <section className={styles.hero}>

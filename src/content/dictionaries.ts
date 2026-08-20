@@ -3,6 +3,8 @@ import type { Locale } from "@/config/site";
 const dictionaries = {
   it: {
     navigation: {
+      menu: "Menu",
+      close: "Chiudi menu",
       services: "Servizi",
       projects: "Progetti",
       process: "Il nostro metodo",
@@ -85,6 +87,8 @@ const dictionaries = {
   },
   en: {
     navigation: {
+      menu: "Menu",
+      close: "Close menu",
       services: "Services",
       projects: "Projects",
       process: "Our process",

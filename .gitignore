@@ -10,6 +10,7 @@
 /build
 /dist/
 /.wrangler/
+/.vinext/
 
 # local files
 .DS_Store
