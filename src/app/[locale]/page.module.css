@@ -342,14 +342,6 @@
   gap: clamp(2.5rem, 5vw, 5rem);
 }
 
-.footerWordmark {
-  margin: 0 0 1.75rem;
-  font-family: var(--font-display), serif;
-  font-size: clamp(2.5rem, 5vw, 5rem);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-}
-
 .footerBrand p {
   max-width: 27rem;
   margin-bottom: 0;
