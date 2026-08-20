@@ -351,6 +351,20 @@
   overflow: hidden;
 }
 
+.footerLogo:focus-visible {
+  outline: none;
+}
+
+.footerLogo:focus-visible::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--color-accent);
+  content: "";
+}
+
 .footerLogo img {
   position: absolute;
   top: -8.35rem;
