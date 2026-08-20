@@ -1,0 +1,115 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getDictionary } from "@/content/dictionaries";
+import { isLocale, siteConfig } from "@/config/site";
+import { ContactForm } from "@/features/contact/ContactForm";
+import styles from "./page.module.css";
+
+type HomePageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export default async function HomePage({ params }: HomePageProps) {
+  const { locale } = await params;
+
+  if (!isLocale(locale)) {
+    notFound();
+  }
+
+  const content = getDictionary(locale);
+  const otherLocale = locale === "it" ? "en" : "it";
+
+  return (
+    <main>
+      <header className={styles.header}>
+        <Link className={styles.brand} href={`/${locale}`} aria-label="2AD Renov home">
+          <Image
+            src="/brand/logo-primary.png"
+            alt="2AD Renov"
+            width={2000}
+            height={2000}
+            priority
+          />
+        </Link>
+        <nav className={styles.navigation} aria-label="Primary navigation">
+          <a href="#servizi">{content.navigation.services}</a>
+          <a href="#progetti">{content.navigation.projects}</a>
+          <a href="#metodo">{content.navigation.process}</a>
+          <a href="#contatti">{content.navigation.contact}</a>
+        </nav>
+        <Link className={styles.language} href={`/${otherLocale}`} lang={otherLocale}>
+          {content.languageLabel}
+        </Link>
+      </header>
+
+      <section className={styles.hero}>
+        <div className={styles.heroContent}>
+          <p className="eyebrow">{content.hero.eyebrow}</p>
+          <h1>{content.hero.title}</h1>
+          <p className={styles.intro}>{content.hero.body}</p>
+          <div className={styles.actions}>
+            <a className="button buttonPrimary" href={siteConfig.contact.phoneHref}>
+              {content.hero.call}
+            </a>
+            <a className="button buttonSecondary" href={siteConfig.contact.whatsappHref}>
+              {content.hero.whatsapp}
+            </a>
+          </div>
+        </div>
+        <div className={styles.heroMark} aria-hidden="true">
+          <span className={styles.heroTwo}>2</span>
+          <span className={styles.heroA}>A</span>
+          <span className={styles.heroD}>D</span>
+        </div>
+      </section>
+
+      <section className={styles.services} id="servizi">
+        <div>
+          <p className="eyebrow">{content.services.eyebrow}</p>
+          <h2>{content.services.title}</h2>
+        </div>
+        <ol className={styles.serviceList}>
+          {content.services.items.map((service, index) => (
+            <li key={service}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{service}</h3>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={styles.process} id="metodo">
+        <div className={styles.processIntro}>
+          <p className="eyebrow">{content.process.eyebrow}</p>
+          <h2>{content.process.title}</h2>
+          <p>{content.process.body}</p>
+        </div>
+        <ol className={styles.processList}>
+          {content.process.items.map((step, index) => (
+            <li key={step.title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={styles.contact} id="contatti">
+        <div className={styles.contactIntro}>
+          <p className="eyebrow">{content.contact.eyebrow}</p>
+          <h2>{content.contact.title}</h2>
+          <p>{content.contact.body}</p>
+          <div className={styles.directContact}>
+            <span>{content.contact.phoneLabel}</span>
+            <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a>
+          </div>
+        </div>
+        <ContactForm copy={content.contact.form} whatsappHref={siteConfig.contact.whatsappHref} />
+      </section>
+    </main>
+  );
+}
