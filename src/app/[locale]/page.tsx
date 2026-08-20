@@ -132,6 +132,43 @@ export default async function HomePage({ params }: HomePageProps) {
           <ContactForm copy={content.contact.form} whatsappHref={siteConfig.contact.whatsappHref} />
         </div>
       </section>
+
+      <footer className={styles.footer}>
+        <div className={styles.footerTop} data-reveal="up">
+          <div className={styles.footerBrand}>
+            <span aria-hidden="true">2AD</span>
+            <p>{content.footer.tagline}</p>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <p>{content.footer.navigationLabel}</p>
+            <nav aria-label={content.footer.navigationLabel}>
+              <a href="#servizi">{content.navigation.services}</a>
+              <a href="#metodo">{content.navigation.process}</a>
+              <a href="#contatti">{content.navigation.contact}</a>
+            </nav>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <p>{content.footer.contactLabel}</p>
+            <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a>
+            <a href={siteConfig.contact.whatsappHref}>{content.footer.whatsapp}</a>
+          </div>
+
+          <div className={styles.footerColumn}>
+            <p>{content.footer.locationLabel}</p>
+            <span>{content.footer.location}</span>
+            <a href={`/${otherLocale}`} hrefLang={otherLocale} lang={otherLocale}>
+              {content.languageLabel}
+            </a>
+          </div>
+        </div>
+
+        <div className={styles.footerBottom}>
+          <p>© {new Date().getFullYear()} 2AD Renov. {content.footer.rights}</p>
+          <a href="#">{content.footer.backToTop} <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
     </main>
   );
 }
