@@ -342,37 +342,12 @@
   gap: clamp(2.5rem, 5vw, 5rem);
 }
 
-.footerLogo {
-  position: relative;
-  display: block;
-  width: 16rem;
-  height: 12.5rem;
-  margin-bottom: 1.5rem;
-  overflow: hidden;
-}
-
-.footerLogo:focus-visible {
-  outline: none;
-}
-
-.footerLogo:focus-visible::after {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: var(--color-accent);
-  content: "";
-}
-
-.footerLogo img {
-  position: absolute;
-  top: -8.35rem;
-  left: -5.1rem;
-  width: 27rem;
-  height: 27rem;
-  max-width: none;
-  mix-blend-mode: multiply;
+.footerWordmark {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-display), serif;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
 }
 
 .footerBrand p {
@@ -533,18 +508,6 @@
 
   .footerBrand {
     grid-column: 1 / -1;
-  }
-
-  .footerLogo {
-    width: 13rem;
-    height: 10rem;
-  }
-
-  .footerLogo img {
-    top: -6.8rem;
-    left: -4.15rem;
-    width: 22rem;
-    height: 22rem;
   }
 
   .processList li {
