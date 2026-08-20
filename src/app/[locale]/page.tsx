@@ -5,6 +5,7 @@ import { getDictionary } from "@/content/dictionaries";
 import { isLocale, siteConfig } from "@/config/site";
 import { ContactForm } from "@/features/contact/ContactForm";
 import { MobileMenu } from "@/features/navigation/MobileMenu";
+import { ScrollReveal } from "@/features/motion/ScrollReveal";
 import styles from "./page.module.css";
 
 type HomePageProps = {
@@ -23,6 +24,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <main>
+      <ScrollReveal />
       <header className={styles.header}>
         <Link className={styles.brand} href={`/${locale}`} aria-label="2AD Renov home">
           <Image
@@ -83,11 +85,11 @@ export default async function HomePage({ params }: HomePageProps) {
       </section>
 
       <section className={styles.services} id="servizi">
-        <div>
+        <div data-reveal="up">
           <p className="eyebrow">{content.services.eyebrow}</p>
           <h2>{content.services.title}</h2>
         </div>
-        <ol className={styles.serviceList}>
+        <ol className={styles.serviceList} data-reveal="up" data-reveal-delay="1">
           {content.services.items.map((service, index) => (
             <li key={service}>
               <span>{String(index + 1).padStart(2, "0")}</span>
@@ -98,12 +100,12 @@ export default async function HomePage({ params }: HomePageProps) {
       </section>
 
       <section className={styles.process} id="metodo">
-        <div className={styles.processIntro}>
+        <div className={styles.processIntro} data-reveal="up">
           <p className="eyebrow">{content.process.eyebrow}</p>
           <h2>{content.process.title}</h2>
           <p>{content.process.body}</p>
         </div>
-        <ol className={styles.processList}>
+        <ol className={styles.processList} data-reveal="up" data-reveal-delay="1">
           {content.process.items.map((step, index) => (
             <li key={step.title}>
               <span>{String(index + 1).padStart(2, "0")}</span>
@@ -117,7 +119,7 @@ export default async function HomePage({ params }: HomePageProps) {
       </section>
 
       <section className={styles.contact} id="contatti">
-        <div className={styles.contactIntro}>
+        <div className={styles.contactIntro} data-reveal="up">
           <p className="eyebrow">{content.contact.eyebrow}</p>
           <h2>{content.contact.title}</h2>
           <p>{content.contact.body}</p>
@@ -126,7 +128,9 @@ export default async function HomePage({ params }: HomePageProps) {
             <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a>
           </div>
         </div>
-        <ContactForm copy={content.contact.form} whatsappHref={siteConfig.contact.whatsappHref} />
+        <div data-reveal="up" data-reveal-delay="1">
+          <ContactForm copy={content.contact.form} whatsappHref={siteConfig.contact.whatsappHref} />
+        </div>
       </section>
     </main>
   );
