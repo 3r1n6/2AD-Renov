@@ -8,6 +8,8 @@
 
 # production
 /build
+/dist/
+/.wrangler/
 
 # local files
 .DS_Store
