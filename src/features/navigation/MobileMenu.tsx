@@ -25,7 +25,6 @@ export function MobileMenu({ menuLabel, closeLabel, items }: MobileMenuProps) {
         aria-label={isOpen ? closeLabel : menuLabel}
         onClick={() => setIsOpen((open) => !open)}
       >
-        <span>{isOpen ? closeLabel : menuLabel}</span>
         <span className={styles.icon} aria-hidden="true">
           <i />
           <i />

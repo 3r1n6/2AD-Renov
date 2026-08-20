@@ -40,9 +40,14 @@ export default async function HomePage({ params }: HomePageProps) {
           <a href="#contatti">{content.navigation.contact}</a>
         </nav>
         <div className={styles.headerActions}>
-          <Link className={styles.language} href={`/${otherLocale}`} lang={otherLocale}>
+          <a
+            className={styles.language}
+            href={`/${otherLocale}`}
+            hrefLang={otherLocale}
+            lang={otherLocale}
+          >
             {content.languageLabel}
-          </Link>
+          </a>
           <MobileMenu
             closeLabel={content.navigation.close}
             items={[
