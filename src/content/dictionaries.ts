@@ -40,6 +40,17 @@ const dictionaries = {
       ],
       sourceLabel: "Foto su Unsplash",
     },
+    whyUs: {
+      eyebrow: "Perché 2AD Renov",
+      title: "Un lavoro ben fatto nasce da un metodo serio.",
+      items: [
+        { title: "Preventivi chiari", body: "Interventi, priorità e costi vengono definiti prima di iniziare." },
+        { title: "Un unico riferimento", body: "Hai un contatto diretto durante tutte le fasi del progetto." },
+        { title: "Lavori coordinati", body: "Organizziamo squadre, materiali e tempi con una pianificazione precisa." },
+        { title: "Attenzione ai dettagli", body: "Controlliamo finiture e lavorazioni prima della consegna." },
+        { title: "Presenza a Roma", body: "Conosciamo le esigenze degli appartamenti e degli edifici della città." },
+      ],
+    },
     process: {
       eyebrow: "Il nostro metodo",
       title: "Un percorso chiaro, dall’idea alla consegna.",
@@ -69,6 +80,25 @@ const dictionaries = {
           title: "Controllo e consegna",
           body: "Verifichiamo ogni dettaglio insieme e consegniamo gli ambienti pronti per essere vissuti.",
         },
+      ],
+    },
+    reviews: {
+      eyebrow: "Recensioni",
+      title: "La fiducia si costruisce, un progetto alla volta.",
+      body: "Pubblicheremo qui solo esperienze autentiche e verificabili dei nostri clienti. Nessuna recensione inventata, nessuna promessa generica.",
+      status: "Le prime recensioni verificate saranno aggiunte presto.",
+      action: "Hai lavorato con noi? Scrivici su WhatsApp",
+    },
+    faq: {
+      eyebrow: "Domande frequenti",
+      title: "Prima di iniziare, facciamo chiarezza.",
+      items: [
+        { question: "Come posso richiedere un preventivo?", answer: "Puoi chiamarci, scriverci su WhatsApp oppure compilare il modulo. Ti ricontatteremo per raccogliere le informazioni necessarie e organizzare un sopralluogo." },
+        { question: "Il sopralluogo è necessario?", answer: "Sì. Ci permette di valutare lo stato reale degli ambienti, le lavorazioni necessarie e le eventuali criticità prima di preparare una proposta precisa." },
+        { question: "Quanto dura una ristrutturazione?", answer: "Dipende dalle dimensioni, dal tipo di intervento e dalla disponibilità dei materiali. Le tempistiche previste vengono condivise durante la fase di proposta e pianificazione." },
+        { question: "Vi occupate anche dei materiali?", answer: "Possiamo coordinare la scelta, l'approvvigionamento e l'organizzazione dei materiali previsti dal progetto, definendo insieme preferenze e budget." },
+        { question: "Posso rimanere in casa durante i lavori?", answer: "Dipende dall'estensione dell'intervento. Per lavori completi spesso è più sicuro e pratico liberare l'immobile; per interventi localizzati valuteremo la soluzione migliore." },
+        { question: "Lavorate fuori Roma?", answer: "Operiamo a Roma e in provincia. Contattaci con l'indirizzo dell'immobile per verificare rapidamente la disponibilità nella tua zona." },
       ],
     },
     contact: {
@@ -104,6 +134,7 @@ const dictionaries = {
       backToTop: "Torna su",
       rights: "Tutti i diritti riservati.",
     },
+    floatingWhatsapp: "Parliamo su WhatsApp",
     languageLabel: "English",
   },
   en: {
@@ -145,6 +176,17 @@ const dictionaries = {
       ],
       sourceLabel: "Photo on Unsplash",
     },
+    whyUs: {
+      eyebrow: "Why 2AD Renov",
+      title: "Quality work begins with a serious method.",
+      items: [
+        { title: "Clear estimates", body: "Work, priorities and costs are defined before construction begins." },
+        { title: "One point of contact", body: "You have a direct contact throughout every stage of the project." },
+        { title: "Coordinated work", body: "We organize teams, materials and timing through careful planning." },
+        { title: "Attention to detail", body: "We inspect finishes and workmanship before handover." },
+        { title: "Based in Rome", body: "We understand the needs of the city's apartments and buildings." },
+      ],
+    },
     process: {
       eyebrow: "Our process",
       title: "A clear path, from the first idea to handover.",
@@ -174,6 +216,25 @@ const dictionaries = {
           title: "Inspection and handover",
           body: "We review every detail together and hand back a space ready to be lived in.",
         },
+      ],
+    },
+    reviews: {
+      eyebrow: "Reviews",
+      title: "Trust is built one project at a time.",
+      body: "Only authentic, verifiable client experiences will appear here. No invented reviews and no generic promises.",
+      status: "The first verified reviews will be added soon.",
+      action: "Worked with us? Message us on WhatsApp",
+    },
+    faq: {
+      eyebrow: "Frequently asked questions",
+      title: "Clear answers before work begins.",
+      items: [
+        { question: "How can I request an estimate?", answer: "Call us, message us on WhatsApp or complete the form. We will contact you to gather the necessary details and arrange a site visit." },
+        { question: "Is a site visit necessary?", answer: "Yes. It lets us assess the actual condition of the space, the work required and any potential issues before preparing an accurate proposal." },
+        { question: "How long does a renovation take?", answer: "It depends on the size, type of work and availability of materials. Expected timing is shared during the proposal and planning phase." },
+        { question: "Can you handle the materials?", answer: "We can coordinate the selection, purchasing and organization of project materials, agreeing preferences and budget with you." },
+        { question: "Can I stay at home during the work?", answer: "It depends on the scope. For complete renovations it is often safer and more practical to vacate the property; for localized work we will assess the best solution." },
+        { question: "Do you work outside Rome?", answer: "We operate across Rome and the surrounding province. Send us the property address and we will quickly confirm availability in your area." },
       ],
     },
     contact: {
@@ -209,6 +270,7 @@ const dictionaries = {
       backToTop: "Back to top",
       rights: "All rights reserved.",
     },
+    floatingWhatsapp: "Talk to us on WhatsApp",
     languageLabel: "Italiano",
   },
 } as const satisfies Record<Locale, object>;

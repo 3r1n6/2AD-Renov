@@ -163,6 +163,56 @@ export default async function HomePage({ params }: HomePageProps) {
         </ol>
       </section>
 
+      <section className={styles.whyUs}>
+        <div className={styles.whyUsIntro} data-reveal="up">
+          <p className="eyebrow">{content.whyUs.eyebrow}</p>
+          <h2>{content.whyUs.title}</h2>
+        </div>
+        <ol className={styles.whyUsList} data-reveal="up" data-reveal-delay="1">
+          {content.whyUs.items.map((item, index) => (
+            <li key={item.title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={styles.reviews}>
+        <div data-reveal="up">
+          <p className="eyebrow">{content.reviews.eyebrow}</p>
+          <h2>{content.reviews.title}</h2>
+        </div>
+        <div className={styles.reviewStatement} data-reveal="up" data-reveal-delay="1">
+          <span aria-hidden="true">“</span>
+          <p>{content.reviews.body}</p>
+          <strong>{content.reviews.status}</strong>
+          <a href={siteConfig.contact.whatsappHref}>{content.reviews.action} <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section className={styles.faq}>
+        <div className={styles.faqIntro} data-reveal="up">
+          <p className="eyebrow">{content.faq.eyebrow}</p>
+          <h2>{content.faq.title}</h2>
+        </div>
+        <div className={styles.faqList} data-reveal="up" data-reveal-delay="1">
+          {content.faq.items.map((item, index) => (
+            <details key={item.question}>
+              <summary>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {item.question}
+                <i aria-hidden="true">+</i>
+              </summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <section className={styles.contact} id="contatti">
         <div className={styles.contactIntro} data-reveal="up">
           <p className="eyebrow">{content.contact.eyebrow}</p>
@@ -177,6 +227,15 @@ export default async function HomePage({ params }: HomePageProps) {
           <ContactForm copy={content.contact.form} whatsappHref={siteConfig.contact.whatsappHref} />
         </div>
       </section>
+
+      <a
+        className={styles.floatingWhatsapp}
+        href={siteConfig.contact.whatsappHref}
+        aria-label={content.floatingWhatsapp}
+      >
+        <span aria-hidden="true">WA</span>
+        <strong>{content.floatingWhatsapp}</strong>
+      </a>
 
       <footer className={styles.footer}>
         <div className={styles.footerTop} data-reveal="up">
