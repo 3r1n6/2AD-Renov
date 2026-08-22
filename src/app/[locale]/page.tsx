@@ -230,15 +230,6 @@ export default async function HomePage({ params }: HomePageProps) {
         </div>
       </section>
 
-      <a
-        className={styles.floatingWhatsapp}
-        href={siteConfig.contact.whatsappHref}
-        aria-label={content.floatingWhatsapp}
-      >
-        <span aria-hidden="true">WA</span>
-        <strong>{content.floatingWhatsapp}</strong>
-      </a>
-
       <footer className={styles.footer}>
         <div className={styles.footerTop} data-reveal="up">
           <div className={styles.footerBrand}>

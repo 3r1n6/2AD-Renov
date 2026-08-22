@@ -134,7 +134,6 @@ const dictionaries = {
       backToTop: "Torna su",
       rights: "Tutti i diritti riservati.",
     },
-    floatingWhatsapp: "Parliamo su WhatsApp",
     languageLabel: "English",
   },
   en: {
@@ -270,7 +269,6 @@ const dictionaries = {
       backToTop: "Back to top",
       rights: "All rights reserved.",
     },
-    floatingWhatsapp: "Talk to us on WhatsApp",
     languageLabel: "Italiano",
   },
 } as const satisfies Record<Locale, object>;
