@@ -1,0 +1,248 @@
+.chat {
+  position: fixed;
+  z-index: 10;
+  bottom: clamp(1rem, 3vw, 2rem);
+  left: clamp(1rem, 3vw, 2rem);
+}
+
+.launcher {
+  display: flex;
+  min-height: 3.6rem;
+  align-items: center;
+  padding: 0.5rem 1.15rem 0.5rem 0.5rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  background: var(--color-accent);
+  box-shadow: 0 0.8rem 2.2rem rgb(17 17 15 / 24%);
+  color: var(--color-white);
+  cursor: pointer;
+  gap: 0.75rem;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  animation: launcherEnter 700ms cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
+}
+
+.launcher > span,
+.avatar {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display), serif;
+  font-size: 1.25rem;
+}
+
+.launcher strong {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.launcher:hover,
+.launcher:focus-visible {
+  box-shadow: 0 1rem 2.6rem rgb(155 63 42 / 35%);
+  transform: translateY(-0.25rem);
+}
+
+.panel {
+  width: min(24rem, calc(100vw - 2rem));
+  margin-bottom: 0.75rem;
+  border: 1px solid rgb(17 17 15 / 16%);
+  background: var(--color-paper);
+  box-shadow: 0 1.5rem 4rem rgb(17 17 15 / 24%);
+  color: var(--color-ink);
+  animation: panelEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom left;
+}
+
+.panel header {
+  display: grid;
+  align-items: center;
+  padding: 1rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  grid-template-columns: auto 1fr auto;
+  gap: 0.8rem;
+}
+
+.panel header strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-display), serif;
+  font-size: 1.35rem;
+}
+
+.panel header span {
+  display: block;
+  color: var(--color-stone);
+  font-size: 0.67rem;
+}
+
+.panel header i {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #25d366;
+}
+
+.panel header button {
+  padding: 0.2rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 1.6rem;
+}
+
+.messages {
+  display: flex;
+  max-height: 13rem;
+  flex-direction: column;
+  padding: 1rem;
+  overflow-y: auto;
+  gap: 0.7rem;
+}
+
+.messages p {
+  max-width: 88%;
+  padding: 0.75rem 0.9rem;
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  animation: messageEnter 260ms ease both;
+}
+
+.assistantMessage {
+  align-self: flex-start;
+  background: var(--color-white);
+  border-radius: 0 0.8rem 0.8rem;
+}
+
+.userMessage {
+  align-self: flex-end;
+  background: var(--color-accent);
+  border-radius: 0.8rem 0 0.8rem 0.8rem;
+  color: var(--color-white);
+}
+
+.quickReplies {
+  display: flex;
+  padding: 0 1rem 0.8rem;
+  overflow-x: auto;
+  gap: 0.45rem;
+}
+
+.quickReplies button {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-stone);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  font-size: 0.68rem;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.quickReplies button:hover,
+.quickReplies button:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.panel form {
+  display: grid;
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--color-stone);
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.panel label > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.panel input {
+  width: 100%;
+  min-height: 2.7rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-stone);
+  border-radius: 0;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.panel form > button {
+  width: 2.7rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-white);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.whatsappLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  background: #25d366;
+  color: var(--color-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@keyframes launcherEnter {
+  from { opacity: 0; transform: translateY(1.5rem) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes panelEnter {
+  from { opacity: 0; transform: translateY(1rem) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes messageEnter {
+  from { opacity: 0; transform: translateY(0.4rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 32rem) {
+  .launcher {
+    width: 3.6rem;
+    height: 3.6rem;
+    min-height: 0;
+    justify-content: center;
+    padding: 0.5rem;
+  }
+
+  .launcher strong {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    clip: rect(0 0 0 0);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .panel {
+    max-height: calc(100vh - 6rem);
+  }
+}

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getDictionary } from "@/content/dictionaries";
 import { isLocale, siteConfig } from "@/config/site";
 import { ContactForm } from "@/features/contact/ContactForm";
+import { ChatAssistant } from "@/features/chat/ChatAssistant";
 import { MobileMenu } from "@/features/navigation/MobileMenu";
 import { ScrollReveal } from "@/features/motion/ScrollReveal";
 import styles from "./page.module.css";
@@ -25,6 +26,7 @@ export default async function HomePage({ params }: HomePageProps) {
   return (
     <main>
       <ScrollReveal />
+      <ChatAssistant locale={locale} whatsappHref={siteConfig.contact.whatsappHref} />
       <header className={styles.header}>
         <Link className={styles.brand} href={`/${locale}`} aria-label="2AD Renov home">
           <Image
