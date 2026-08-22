@@ -99,6 +99,51 @@ export default async function HomePage({ params }: HomePageProps) {
         </ol>
       </section>
 
+      <section className={styles.projects} id="progetti">
+        <div className={styles.projectsIntro} data-reveal="up">
+          <p className="eyebrow">{content.projects.eyebrow}</p>
+          <h2>{content.projects.title}</h2>
+          <p>{content.projects.body}</p>
+        </div>
+        <div className={styles.projectGallery}>
+          {[
+            {
+              src: "/images/rome/rome-facade-ochre.jpg",
+              href: "https://unsplash.com/photos/brown-concrete-building-YGiBQfwl83g",
+            },
+            {
+              src: "/images/rome/rome-facade-balcony.jpg",
+              href: "https://unsplash.com/photos/a-tall-building-with-a-balcony-and-balconies-nyRAKrRujpU",
+            },
+            {
+              src: "/images/rome/rome-facade-terracotta.jpg",
+              href: "https://unsplash.com/photos/a-tall-building-with-lots-of-windows-and-balconies-0fIKorTlhpk",
+            },
+          ].map((image, index) => (
+            <figure key={image.src} className={styles.projectCard} data-reveal="up">
+              <div className={styles.projectImage}>
+                <Image
+                  src={image.src}
+                  alt={content.projects.images[index].detail}
+                  fill
+                  sizes="(max-width: 52rem) 100vw, 50vw"
+                />
+              </div>
+              <figcaption>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{content.projects.images[index].title}</h3>
+                  <p>{content.projects.images[index].detail}</p>
+                </div>
+                <a href={image.href} target="_blank" rel="noreferrer">
+                  {content.projects.sourceLabel}
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <section className={styles.process} id="metodo">
         <div className={styles.processIntro} data-reveal="up">
           <p className="eyebrow">{content.process.eyebrow}</p>
@@ -143,6 +188,7 @@ export default async function HomePage({ params }: HomePageProps) {
             <p>{content.footer.navigationLabel}</p>
             <nav aria-label={content.footer.navigationLabel}>
               <a href="#servizi">{content.navigation.services}</a>
+              <a href="#progetti">{content.navigation.projects}</a>
               <a href="#metodo">{content.navigation.process}</a>
               <a href="#contatti">{content.navigation.contact}</a>
             </nav>

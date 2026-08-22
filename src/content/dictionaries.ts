@@ -29,6 +29,17 @@ const dictionaries = {
         "Edifici",
       ],
     },
+    projects: {
+      eyebrow: "Ispirazioni romane",
+      title: "Roma, materia e luce.",
+      body: "Facciate, proporzioni e dettagli della città che guidano il nostro modo di immaginare spazi contemporanei, rispettando il carattere di ogni edificio.",
+      images: [
+        { title: "Toni caldi", detail: "Facciate residenziali" },
+        { title: "Dettagli storici", detail: "Balconi e cornici" },
+        { title: "Vivere la città", detail: "Architettura quotidiana" },
+      ],
+      sourceLabel: "Foto su Unsplash",
+    },
     process: {
       eyebrow: "Il nostro metodo",
       title: "Un percorso chiaro, dall’idea alla consegna.",
@@ -122,6 +133,17 @@ const dictionaries = {
         "Bedrooms",
         "Buildings",
       ],
+    },
+    projects: {
+      eyebrow: "Roman inspiration",
+      title: "Rome, material and light.",
+      body: "Façades, proportions and details from the city shape how we imagine contemporary spaces while respecting the character of every building.",
+      images: [
+        { title: "Warm tones", detail: "Residential façades" },
+        { title: "Historic details", detail: "Balconies and cornices" },
+        { title: "Living the city", detail: "Everyday architecture" },
+      ],
+      sourceLabel: "Photo on Unsplash",
     },
     process: {
       eyebrow: "Our process",
